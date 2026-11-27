@@ -1,4 +1,8 @@
 psycopg2-binary
-pandas
+pandas>=2.0
 matplotlib
+numpy
 notebook
+ipykernel
+SQLAlchemy>=2.0
+seaborn>=0.13
