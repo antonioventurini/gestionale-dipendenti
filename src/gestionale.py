@@ -11,7 +11,7 @@ from .etl_dipendenti import COLONNE, importa_csv
 from .percorsi import DATI, FILE_ANALISI, FILE_CSV
 from .visualizzazione import genera_grafici
 
-# Rielaborazione funzione che stampa a schermo i dipendenti del 1° giorno
+
 def stampa_dipendenti(risultati):
     if not risultati:
         print('\nNessun dipendente trovato!\n')
@@ -23,7 +23,7 @@ def stampa_dipendenti(risultati):
         print(f'{nome:<18} {cognome:<18} {reparto:<20} {importo:>12}')
     print()
 
-# Rielaborazione funzione che riordina i dipendenti per reparto del 2° giorno
+
 def mostrare_dipendenti_ordinati_per_reparto(connessione):
     query = '''
         SELECT d.nome, d.cognome, dep.reparto, d.stipendio
@@ -36,7 +36,7 @@ def mostrare_dipendenti_ordinati_per_reparto(connessione):
         risultati = cursor.fetchall()
     stampa_dipendenti(risultati)
 
-# Rielaborazione funzione che permette la ricerca dei dipendenti per cognome del 2° giorno
+
 def ricerca_dipendente_per_cognome(connessione):
     cognome = input('Inserisci il cognome: \n>: ').strip()
     query = '''
@@ -50,7 +50,7 @@ def ricerca_dipendente_per_cognome(connessione):
         risultati = cursor.fetchall()
     stampa_dipendenti(risultati)
 
-# Rielaborazione funzione che permette la ricerca dei dipendenti per reparto del 4° giorno
+
 def cerca_dipendente_per_reparto(connessione):
     reparto = input('Inserisci il nome del reparto: \n>: ').strip()
     query = '''
@@ -65,7 +65,7 @@ def cerca_dipendente_per_reparto(connessione):
         risultati = cursor.fetchall()
     stampa_dipendenti(risultati)
 
-# Rielaborazione funzione che permette di calcolare la media degli stipendi per reparto del 5° giorno
+
 def media_stipendi_per_reparto(connessione):
     reparto = input('Inserisci il nome del reparto: \n>: ').strip()
     query = '''
@@ -83,7 +83,7 @@ def media_stipendi_per_reparto(connessione):
     else:
         print('Nessuno stipendio disponibile.\n')
 
-# Funzione che permette di inserire i dati di un nuovo dipendente
+
 def nuovo_dipendente():
     nome = input('Inserisci il nome: \n>: ').strip().title()
     cognome = input('Inserisci il cognome: \n>: ').strip().title()
@@ -102,7 +102,7 @@ def nuovo_dipendente():
             'stipendio': stipendio, 
             'reparto': reparto}
 
-# funzione che permette l'inserimento dei dipendenti e che usa nuovo_dipendente
+
 def salva_dipendenti_csv():
     numero = int(input('Quanti dipendenti vuoi inserire? \n>: '))
     if numero <= 0:
@@ -124,7 +124,7 @@ def salva_dipendenti_csv():
         writer.writerows(dipendenti)
     print(f'{numero} dipendenti salvati nel CSV, da importare nel database.')
 
-# Funzione che permette di modificare in una maniera fissa gli stipendi (del 5° giorno)
+
 def aggiorna_stipendi_2020(connessione):
     percentuale = Decimal(input('Variazione percentuale dello stipendio: \n>: ').strip().replace(',', '.'))
     if not percentuale.is_finite() or percentuale <= -100:
@@ -140,7 +140,7 @@ def aggiorna_stipendi_2020(connessione):
         numero = cursor.rowcount
     return numero
 
-# Funzione che prende dati da DB e li trasforma in una csv pronto per le analisi
+
 def esporta_dati_analisi(connessione):
     query = '''
         SELECT d.id, d.nome, d.cognome, dep.reparto AS reparto,
@@ -205,6 +205,7 @@ MENÙ
 11) Generare i grafici dalle VIEW
 12) Controllare la coerenza dei dati
 13) Eseguire la pipeline completa (ETL, controlli, grafici)
+14) Interrogare i dati in italiano con GPT
 ''')
             scelta = input('Inserisci la tua scelta: \n>: ').strip()
             try:
@@ -224,6 +225,10 @@ MENÙ
                     stampa_controlli(risultato)
                     print(f'Dipendenti importati: {numero}')
                     genera_grafici()
+                elif scelta == '14':
+                    from .query_ai import mostra_e_esegui
+
+                    mostra_e_esegui()
                 elif scelta == '11':
                     genera_grafici()
                 elif scelta == '12':

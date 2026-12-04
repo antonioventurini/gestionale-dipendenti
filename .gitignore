@@ -21,3 +21,7 @@ config.py
 # Grafici e file generati
 /output/*
 !/output/.gitkeep
+
+# OpenAI e catalogo del laboratorio
+/config_openai.py
+/data/catalogo_sintetico.json
